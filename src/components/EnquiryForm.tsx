@@ -1,8 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Copy, Loader2, MessageCircle, Send } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { CheckCircle2, Copy, Loader2, Mail, MessageCircle, Send } from "lucide-react";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
+
+const IS_STATIC_PAGES = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+function buildClientReferenceId(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `AMP-${y}${m}${d}-${rand}`;
+}
 
 interface EnquiryFormProps {
   source?: string;
@@ -52,22 +63,78 @@ export function EnquiryForm({
     setError("");
     setSubmitting(true);
 
+    const payload = {
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim() || undefined,
+      area,
+      service,
+      brandModel: brandModel.trim() || undefined,
+      mode,
+      message: !compact ? message.trim() || undefined : undefined,
+      source,
+    };
+
+    const finalizeClientSubmission = () => {
+      const referenceId = buildClientReferenceId();
+      const lines = [
+        `Hello ${SITE_CONFIG.brandName},`,
+        `Enquiry Ref: ${referenceId} (${source})`,
+        `• Name: ${payload.name}`,
+        `• Phone: ${payload.phone}`,
+        payload.email ? `• Email: ${payload.email}` : null,
+        `• Location: ${payload.area}`,
+        `• Requirement: ${payload.service}`,
+        payload.brandModel ? `• Brand / Model: ${payload.brandModel}` : null,
+        `• Mode: ${payload.mode}`,
+        payload.message ? `• Details: ${payload.message}` : null,
+      ].filter(Boolean) as string[];
+      const summaryText = lines.join("\n");
+      const whatsappUrl = buildWhatsAppUrl(summaryText);
+
+      try {
+        const prev = JSON.parse(
+          window.localStorage.getItem("ampnxt_enquiries") || "[]"
+        );
+        const list = Array.isArray(prev) ? prev : [];
+        list.unshift({ referenceId, createdAt: new Date().toISOString(), ...payload });
+        window.localStorage.setItem("ampnxt_enquiries", JSON.stringify(list.slice(0, 20)));
+      } catch {
+        // Ignore storage quota errors
+      }
+
+      setResult({
+        referenceId,
+        emailSent: false,
+        whatsappUrl,
+        summaryText,
+      });
+      setName("");
+      setPhone("");
+      setEmail("");
+      setArea("");
+      setService(defaultService);
+      setBrandModel("");
+      setMessage("");
+    };
+
     try {
+      if (IS_STATIC_PAGES) {
+        finalizeClientSubmission();
+        return;
+      }
+
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim() || undefined,
-          area,
-          service,
-          brandModel: brandModel.trim() || undefined,
-          mode,
-          message: !compact ? message.trim() || undefined : undefined,
-          source,
-        }),
+        body: JSON.stringify(payload),
       });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        finalizeClientSubmission();
+        return;
+      }
 
       const data = (await res.json()) as {
         ok?: boolean;
@@ -90,7 +157,6 @@ export function EnquiryForm({
         summaryText: data.summaryText || "",
       });
 
-      // Reset inputs after confirmed server persistence
       setName("");
       setPhone("");
       setEmail("");
@@ -99,7 +165,7 @@ export function EnquiryForm({
       setBrandModel("");
       setMessage("");
     } catch {
-      setError("Network error while sending your enquiry. Please try again.");
+      finalizeClientSubmission();
     } finally {
       setSubmitting(false);
     }
@@ -382,6 +448,15 @@ export function EnquiryForm({
             >
               <MessageCircle className="w-3.5 h-3.5" />
               Continue on WhatsApp
+            </a>
+            <a
+              href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+                `[${result.referenceId}] AmpNxt Solutions Enquiry`
+              )}&body=${encodeURIComponent(result.summaryText)}`}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800 transition"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              Send Email
             </a>
             <button
               type="button"
