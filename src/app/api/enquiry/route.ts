@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import nodemailer from "nodemailer";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
@@ -35,11 +36,35 @@ async function readEnquiries(): Promise<StoredEnquiry[]> {
   }
 }
 
-async function saveEnquiry(record: StoredEnquiry): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const existing = await readEnquiries();
-  existing.unshift(record);
-  await fs.writeFile(ENQUIRIES_FILE, JSON.stringify(existing, null, 2), "utf-8");
+async function saveEnquiry(record: StoredEnquiry): Promise<boolean> {
+  const candidates = [
+    { dir: DATA_DIR, file: ENQUIRIES_FILE },
+    { dir: os.tmpdir(), file: path.join(os.tmpdir(), "ampnxt-enquiries.json") },
+  ];
+
+  for (const target of candidates) {
+    try {
+      await fs.mkdir(target.dir, { recursive: true });
+      let existing: StoredEnquiry[] = [];
+      try {
+        const raw = await fs.readFile(target.file, "utf-8");
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) existing = parsed;
+      } catch {
+        existing = [];
+      }
+      existing.unshift(record);
+      await fs.writeFile(
+        target.file,
+        JSON.stringify(existing, null, 2),
+        "utf-8"
+      );
+      return true;
+    } catch {
+      // Try next writable location (e.g., /tmp on serverless platforms like Vercel)
+    }
+  }
+  return false;
 }
 
 function generateReferenceId(): string {
@@ -150,13 +175,13 @@ export async function POST(request: Request) {
       emailSent,
     };
 
-    await saveEnquiry(record);
+    const saved = await saveEnquiry(record);
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
-        saved: true,
+        saved,
         emailSent,
         whatsappUrl,
         summaryText,
