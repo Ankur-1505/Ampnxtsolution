@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   corePromise: "Premium audio. Precisely engineered for your space.",
   description:
     "AmpNxt Solutions in Ghatkopar East, Mumbai delivers premium audio equipment, tested pre-owned amplifiers & AV receivers (Marantz, Denon, Yamaha, NAD), custom Dolby Atmos home theatre setups, and technical support with Pan-India boxed delivery.",
-  url: "https://ampnxtsolutions.rf.gd",
+  url: "https://ampnxtsolutions.theoctagon.in",
   email: "ankurvish988@gmail.com",
   callNumberDisplay: "098672 38419",
   callNumberHref: "+919867238419",

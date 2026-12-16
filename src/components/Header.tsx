@@ -39,26 +39,10 @@ export function Header() {
 
   return (
     <>
-      {/* Subtle Top Trust Bar */}
-      <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <p className="font-medium tracking-wide">
-            <span className="text-white font-semibold">
-              {SITE_CONFIG.brandName}
-            </span>{" "}
-            <span className="text-slate-400 mx-1.5">•</span>
-            {SITE_CONFIG.tagline}
-          </p>
-          <p className="text-sky-300 font-medium hidden sm:block">
-            Ghatkopar East, Mumbai • Pan-India Boxed Delivery • 4.9★ Rated
-          </p>
-        </div>
-      </div>
-
-      {/* Custom Light Glassmorphism Sticky Header */}
+      {/* Clean Single-Row Light Glassmorphism Sticky Header */}
       <header className="sticky top-0 z-50 glass-nav">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-18 flex items-center justify-between gap-4 relative">
+          <div className="h-16 flex items-center justify-between gap-4 relative">
             {/* Mobile Menu Button (Left on Mobile so Brand Centers Cleanly) */}
             <button
               type="button"
@@ -86,10 +70,10 @@ export function Header() {
             >
               <Link
                 href="/"
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition ${
+                className={`relative px-3.5 py-2 text-sm font-medium transition ${
                   isActive("/")
-                    ? "text-blue-700 bg-blue-50/80"
-                    : "text-slate-700 hover:text-slate-950 hover:bg-slate-100/70"
+                    ? "text-blue-700 font-semibold after:content-[''] after:absolute after:left-3.5 after:right-3.5 after:bottom-0 after:h-[2px] after:bg-blue-700 after:rounded-full"
+                    : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 Home

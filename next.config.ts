@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const repoBasePath = "/Ampnxtsolution";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -15,8 +15,6 @@ const nextConfig: NextConfig = {
   ...(isGitHubPages
     ? {
         output: "export",
-        basePath: repoBasePath,
-        assetPrefix: `${repoBasePath}/`,
         trailingSlash: true,
         images: {
           unoptimized: true,

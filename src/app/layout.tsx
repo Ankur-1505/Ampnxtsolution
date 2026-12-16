@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { LOCAL_BUSINESS_JSON_LD, SITE_CONFIG } from "@/lib/site-config";
 
 const poppins = Poppins({
@@ -66,6 +67,7 @@ export default function RootLayout({
             __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD),
           }}
         />
+        <ScrollProgressBar />
         <Header />
         <main className="pb-20 md:pb-0 relative z-0">{children}</main>
         <Footer />
