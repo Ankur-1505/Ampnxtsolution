@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ampnxt-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="ampnxt-wave" x1="16" y1="46" x2="48" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ampnxt-bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+  <!-- Precision Acoustic Dial Ring -->
+  <circle cx="32" cy="32" r="21" stroke="rgba(186,230,253,0.3)" stroke-width="1.5" stroke-dasharray="3 3" />
+  <!-- Stylized 'A' + Audio Signal Peak -->
+  <path d="M17 44L27.5 18.5C28.4 16.3 31.6 16.3 32.5 18.5L43 44" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Acoustic Waveform Crossbar -->
+  <path d="M21 35H26L28.5 30L31.5 39L34 33L36 35H47" stroke="url(#ampnxt-wave)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Precision Dial Indicator Dot -->
+  <circle cx="30" cy="11" r="2.2" fill="#38BDF8" />
+</svg>
