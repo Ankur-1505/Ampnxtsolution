@@ -116,7 +116,11 @@ const REVIEWS = [
   },
 ];
 
-export function NestoriaInspiredHome() {
+export function NestoriaInspiredHome({
+  hideHero = false,
+}: {
+  hideHero?: boolean;
+}) {
   const router = useRouter();
   const [category, setCategory] = useState("all");
   const [condition, setCondition] = useState("all");
@@ -145,7 +149,8 @@ export function NestoriaInspiredHome() {
         {/* =============================================================== */}
         {/* 1. HERO SECTION — ROUNDED ARCHITECTURAL BANNER + PILL SEARCH    */}
         {/* =============================================================== */}
-        <section className="relative rounded-[24px] overflow-hidden shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] border border-white bg-white min-h-[540px] sm:min-h-[580px] flex flex-col justify-between">
+        {!hideHero && (
+          <section className="relative rounded-[24px] overflow-hidden shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] border border-white bg-white min-h-[540px] sm:min-h-[580px] flex flex-col justify-between">
           {/* Full-Bleed Bright Architectural Listening Room Photo */}
           <div className="absolute inset-0 z-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -350,7 +355,8 @@ export function NestoriaInspiredHome() {
               </div>
             </form>
           </div>
-        </section>
+          </section>
+        )}
 
         {/* =============================================================== */}
         {/* 2. FOUR-COLUMN HORIZONTAL VALUE / TRUST CARDS                   */}

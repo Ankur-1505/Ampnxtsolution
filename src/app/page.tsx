@@ -1,3 +1,4 @@
+import { BlackbexWipeHero } from "@/components/BlackbexWipeHero";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { NestoriaInspiredHome } from "@/components/NestoriaInspiredHome";
 import { InstagramFeed } from "@/components/InstagramFeed";
@@ -7,8 +8,11 @@ import { ShieldCheck, Truck } from "lucide-react";
 export default function HomePage() {
   return (
     <>
-      {/* Exact Pinterest-Matched Modern Homepage (Hero + Pill Filter + 4 Value Cards + Why Choose + Featured 3-Col + 3-Step Flow + Reviews + Dark CTA) */}
-      <NestoriaInspiredHome />
+      {/* Full-Viewport Blackbex-Inspired Directional Curtain-Wipe Animated Hero */}
+      <BlackbexWipeHero />
+
+      {/* Clean White & Cobalt-Blue Sections Below (4 Value Cards, Why Choose, Featured 3-Col, 3-Step Flow, Reviews, CTA) */}
+      <NestoriaInspiredHome hideHero={true} />
 
       {/* Gliding Flagship Brand Ribbon */}
       <BrandMarquee />
